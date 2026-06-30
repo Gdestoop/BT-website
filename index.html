@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Technology Belgium</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #ffffff;
+      color: #111;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: relative;
+      padding: 90px 0 50px;
+      text-align: center;
+      background: linear-gradient(to bottom, #f5f7fa, #ffffff);
+    }
+
+    .logo {
+      position: absolute;
+      top: 24px;
+      right: 40px;
+      height: 78px;
+    }
+
+    header h1 {
+      font-size: 48px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    header h2 {
+      margin-top: 48px;
+      font-size: 32px;
+    }
+
+    header p {
+      margin: 16px auto 0;
+      color: #555;
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 850px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding: 60px 0;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+      min-height: 260px;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 21px;
+      letter-spacing: -0.2px;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 11px 17px;
+      border-radius: 7px;
+      border: none;
+      text-decoration: none;
+      color: white;
+      background: #0066ff;
+      font-size: 14px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      background: #004ecc;
+    }
+
+    .btn-secondary {
+      background: #111;
+    }
+
+    .btn-secondary:hover {
+      background: #333;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid #eee;
+      font-size: 14px;
+      color: #777;
+    }
+
+    /* Modal overlay */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 32px 20px;
+      overflow-y: auto;
+    }
+
+    .modal:target {
+      display: block;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      max-width: 980px;
+      margin: 40px auto;
+      border-radius: 18px;
+      padding: 34px;
+      position: relative;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.22);
+    }
+
+    .modal-small {
+      max-width: 850px;
+    }
+
+    .close {
+      position: absolute;
+      top: 22px;
+      right: 26px;
+      text-decoration: none;
+      font-size: 28px;
+      color: #555;
+      line-height: 1;
+    }
+
+    .close:hover {
+      color: #000;
+    }
+
+    .modal-eyebrow {
+      color: #0066ff;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .modal-content h2 {
+      font-size: 34px;
+      margin: 0 0 12px;
+      letter-spacing: -0.4px;
+    }
+
+    .modal-content p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .suboffer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .suboffer {
+      border: 1px solid #e5e5e5;
+      border-radius: 14px;
+      padding: 22px;
+      background: #fafafa;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s ease;
+      display: block;
+    }
+
+    .suboffer:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      background: #ffffff;
+      border-color: #d6d6d6;
+    }
+
+    .suboffer h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+
+    .suboffer p {
+      margin: 0;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .detail-section {
+      margin-top: 30px;
+    }
+
+    .detail-section h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .detail-section ul {
+      color: #555;
+      line-height: 1.7;
+      padding-left: 20px;
+    }
+
+    .detail-section li {
+      margin-bottom: 8px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .pill {
+      background: #eef4ff;
+      color: #004ecc;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .suboffer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        height: 58px;
+        right: 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 105px;
+      }
+
+      header h1 {
+        font-size: 36px;
+      }
+
+      header h2 {
+        font-size: 28px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        top: 22px;
+        right: 20px;
+        height: 52px;
+      }
+
+      .modal-content {
+        padding: 26px 20px;
+        margin: 20px auto;
+      }
+
+      .modal-content h2 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <img src="logo.png" alt="Capgemini Invent" class="logo">
+
+  <div class="container">
+    <h1>Business Technology Belgium</h1>
+
+    <p>
+      At Capgemini Invent, Business Technology (BT) sits at the intersection of business ambition and technological execution.
+    </p>
+
+    <h2>Our Offers</h2>
+    <p>Discover how we help organizations transform and grow.</p>
+  </div>
+</header>
+
+<main class="container">
+  <section class="grid">
+
+    <div class="card">
+      <h3>Cloud Transformation</h3>
+      <p>
+        Design and implement scalable cloud strategies to modernize your IT landscape, increase flexibility, and accelerate innovation.
+      </p>
+      <a href="#" class="btn">Learn more</a>
+    </div>
+
+    <div class="card">
+      <h3>Digital Trust & Cybersecurity</h3>
+      <p>
+        Safeguard your organization with comprehensive security strategies that build trust, manage risk, and ensure regulatory compliance.
+      </p>
+      <p>
+        Explore our focused sub-offers in resilience, governance, regulation and secure transformation.
+      </p>
+      <a href="#digital-trust-offers" class="btn">See our offers</a>
+    </div>
+
+    <div class="card">
+      <h3>IT Strategy & Enterprise Architecture</h3>
+      <p>
+        Align business and IT through clear strategy and robust architecture frameworks that enable sustainable transformation.
+      </p>
+      <a href="#" class="btn">Learn more</a>
+    </div>
+
+  </section>
+</main>
+
+<!-- Digital Trust & Cybersecurity sub-offers modal -->
+<div id="digital-trust-offers" class="modal">
+  <div class="modal-content">
+    <a href="#" class="close">&times;</a>
+
+    <div class="modal-eyebrow">Digital Trust & Cybersecurity</div>
+    <h2>Our sub-offers</h2>
+
+    <p>
+      We help organizations build trust, strengthen resilience and manage cybersecurity risks through a focused portfolio of offerings.
+    </p>
+
+    <div class="suboffer-grid">
+
+      <a href="#dora-detail" class="suboffer">
+        <h3>DORA</h3>
+        <p>
+          Supporting financial institutions in achieving Digital Operational Resilience Act compliance.
+        </p>
+      </a>
+
+      <a href="#grc-detail" class="suboffer">
+        <h3>GRC</h3>
+        <p>
+          Strengthening governance, risk and compliance capabilities to manage security and regulatory obligations.
+        </p>
+      </a>
+
+      <a href="#nis2-detail" class="suboffer">
+        <h3>NIS 2</h3>
+        <p>
+          Helping organizations understand and prepare for cybersecurity obligations under the NIS 2 directive.
+        </p>
+      </a>
+
+      <a href="#zero-trust-detail" class="suboffer">
+        <h3>Zero Trust</h3>
+        <p>
+          Designing security models based on continuous verification, identity, access control and least privilege.
+        </p>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<!-- DORA detail modal -->
+<div id="dora-detail" class="modal">
+  <div class="modal-content modal-small">
+    <a href="#digital-trust-offers" class="close">&times;</a>
+
+    <div class="modal-eyebrow">Sub-offer</div>
+    <h2>DORA</h2>
+
+    <p>
+      The Digital Operational Resilience Act (DORA) places cybersecurity and ICT resilience at the core of financial institutions’ business strategy.
+      Organizations must ensure they can withstand, respond to, and recover from ICT-related disruptions while complying with regulatory requirements.
+    </p>
+
+    <div class="pill-list">
+      <span class="pill">ICT Risk Management</span>
+      <span class="pill">Incident Reporting</span>
+      <span class="pill">Third-Party Risk</span>
+      <span class="pill">Resilience Testing</span>
+      <span class="pill">DORA Roadmap</span>
+    </div>
+
+    <div class="detail-section">
+      <h3>Our approach</h3>
+      <p>
+        We support organizations through a structured approach: assessing current maturity, identifying gaps and defining a clear roadmap towards DORA compliance.
+      </p>
+
+      <ul>
+        <li><strong>ICT Risk Management:</strong> Strengthening governance and control frameworks</li>
+        <li><strong>Incident Management & Reporting:</strong> Ensuring timely and compliant response processes</li>
+        <li><strong>Third-Party Risk:</strong> Managing supply chain dependencies and contractual risk</li>
+        <li><strong>Resilience Testing:</strong> Validating preparedness through resilience scenarios</li>
+        <li><strong>DORA Roadmap:</strong> Prioritizing actions based on impact and maturity</li>
+      </ul>
+    </div>
+
+    <div class="detail-section">
+      <h3>Key value</h3>
+      <ul>
+        <li>Achieve regulatory compliance with DORA requirements</li>
+        <li>Improve operational resilience and risk visibility</li>
+        <li>Strengthen trust with regulators and stakeholders</li>
+        <li>Enable sustainable, long-term compliance capabilities</li>
+      </ul>
+    </div>
+
+    <a href="#digital-trust-offers" class="btn btn-secondary">Back to sub-offers</a>
+  </div>
+</div>
+
+<!-- GRC placeholder modal -->
+<div id="grc-detail" class="modal">
+  <div class="modal-content modal-small">
+    <a href="#digital-trust-offers" class="close">&times;</a>
+
+    <div class="modal-eyebrow">Sub-offer</div>
+    <h2>GRC</h2>
+
+    <p>
+      Governance, Risk & Compliance helps organizations structure security governance, clarify accountabilities and manage risks across the enterprise.
+    </p>
+
+    <div class="detail-section">
+      <h3>Typical focus areas</h3>
+      <ul>
+        <li>Security governance and operating model</li>
+        <li>Risk management framework</li>
+        <li>Policy and control framework</li>
+        <li>Compliance monitoring and reporting</li>
+      </ul>
+    </div>
+
+    <a href="#digital-trust-offers" class="btn btn-secondary">Back to sub-offers</a>
+  </div>
+</div>
+
+<!-- NIS 2 placeholder modal -->
+<div id="nis2-detail" class="modal">
+  <div class="modal-content modal-small">
+    <a href="#digital-trust-offers" class="close">&times;</a>
+
+    <div class="modal-eyebrow">Sub-offer</div>
+    <h2>NIS 2</h2>
+
+    <p>
+      NIS 2 increases cybersecurity expectations for organizations in critical and important sectors. We help organizations assess readiness and define pragmatic remediation actions.
+    </p>
+
+    <div class="detail-section">
+      <h3>Typical focus areas</h3>
+      <ul>
+        <li>NIS 2 readiness assessment</li>
+        <li>Cybersecurity governance</li>
+        <li>Risk and control gap analysis</li>
+        <li>Remediation roadmap</li>
+      </ul>
+    </div>
+
+    <a href="#digital-trust-offers" class="btn btn-secondary">Back to sub-offers</a>
+  </div>
+</div>
+
+<!-- Zero Trust placeholder modal -->
+<div id="zero-trust-detail" class="modal">
+  <div class="modal-content modal-small">
+    <a href="#digital-trust-offers" class="close">&times;</a>
+
+    <div class="modal-eyebrow">Sub-offer</div>
+    <h2>Zero Trust</h2>
+
+    <p>
+      Zero Trust helps organizations reduce implicit trust by continuously verifying users, devices and access requests across the technology landscape.
+    </p>
+
+    <div class="detail-section">
+      <h3>Typical focus areas</h3>
+      <ul>
+        <li>Zero Trust strategy and maturity assessment</li>
+        <li>Identity and access management</li>
+        <li>Least privilege access model</li>
+        <li>Secure segmentation and monitoring</li>
+      </ul>
+    </div>
+
+    <a href="#digital-trust-offers" class="btn btn-secondary">Back to sub-offers</a>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    © 2026 Business Technology Belgium – Capgemini Invent
+  </div>
+</footer>
+
+</body>
+</html>
